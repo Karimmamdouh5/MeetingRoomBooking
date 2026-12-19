@@ -1,3 +1,6 @@
+using MeetingRoomBooking.Api.Errors;
+using MeetingRoomBooking.Api.Interfaces;
+using MeetingRoomBooking.Api.Services;
 using MeetingRoomBooking.Api.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -5,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddScoped<IRoomService, RoomService>();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
