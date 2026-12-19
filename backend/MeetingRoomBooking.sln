@@ -4,6 +4,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MeetingRoomBooking.Api", "MeetingRoomBooking.Api\MeetingRoomBooking.Api.csproj", "{651064B3-0B9D-4D79-9405-F4F581AA42AB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MeetingRoomBooking.Tests", "MeetingRoomBooking.Tests\MeetingRoomBooking.Tests.csproj", "{7ED73847-7169-431A-8C17-5F28AC63B0B4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -14,5 +16,9 @@ Global
 		{651064B3-0B9D-4D79-9405-F4F581AA42AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{651064B3-0B9D-4D79-9405-F4F581AA42AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{651064B3-0B9D-4D79-9405-F4F581AA42AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7ED73847-7169-431A-8C17-5F28AC63B0B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7ED73847-7169-431A-8C17-5F28AC63B0B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7ED73847-7169-431A-8C17-5F28AC63B0B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7ED73847-7169-431A-8C17-5F28AC63B0B4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
