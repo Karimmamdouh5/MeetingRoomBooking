@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+**/TestResults/
+.env
+.DS_Store
