@@ -12,53 +12,6 @@ import { RoomListComponent } from './rooms/room-list.component';
   standalone: true,
   imports: [RoomListComponent, ScheduleComponent, BookingFormComponent],
   templateUrl: './app.component.html'
-  selectDate(value: string): void {
-    if (!value) return;
-    this.cancellationError = '';
-    this.date = value;
-    this.loadSchedule();
-  }
-
-  onBookingCreated(booking: Booking): void {
-    if (booking.roomId === this.selectedRoom?.id && booking.startTime.slice(0, 10) === this.date)
-      this.loadSchedule();
-  }
-
-  cancelBooking(booking: Booking): void {
-    if (this.cancellingId !== null || !window.confirm('Cancel "' + booking.title + '"?')) return;
-    this.cancellationError = '';
-    this.cancellingId = booking.id;
-    this.api.cancelBooking(booking.id).subscribe({
-      next: () => {
-        this.cancellingId = null;
-        if (booking.roomId === this.selectedRoom?.id && booking.startTime.slice(0, 10) === this.date)
-          this.loadSchedule();
-      },
-      error: error => {
-        this.cancellingId = null;
-        this.cancellationError = apiErrorMessage(error);
-      }
-    });
-  }
-
-  loadSchedule(): void {
-    this.scheduleRequest?.unsubscribe();
-    this.bookings = [];
-    this.scheduleError = '';
-    this.scheduleLoading = false;
-    if (!this.selectedRoom) return;
-    this.scheduleLoading = true;
-    this.scheduleRequest = this.api.getBookings(this.selectedRoom.id, this.date).subscribe({
-      next: bookings => {
-        this.bookings = bookings;
-        this.scheduleLoading = false;
-      },
-      error: error => {
-        this.scheduleError = apiErrorMessage(error);
-        this.scheduleLoading = false;
-      }
-    });
-  }
 })
 export class AppComponent implements OnInit {
   private readonly api = inject(MeetingApiService);
