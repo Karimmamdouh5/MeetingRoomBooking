@@ -1,13 +1,40 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Room } from './core/models';
+import { Booking, Room } from './core/models';
 import { MeetingApiService, apiErrorMessage } from './core/meeting-api.service';
+import { Subscription } from 'rxjs';
+import { officeNow } from './core/office-time';
+import { ScheduleComponent } from './schedule/schedule.component';
 import { RoomListComponent } from './rooms/room-list.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RoomListComponent],
+  imports: [RoomListComponent, ScheduleComponent],
   templateUrl: './app.component.html'
+  selectDate(value: string): void {
+    if (!value) return;
+    this.date = value;
+    this.loadSchedule();
+  }
+
+  loadSchedule(): void {
+    this.scheduleRequest?.unsubscribe();
+    this.bookings = [];
+    this.scheduleError = '';
+    this.scheduleLoading = false;
+    if (!this.selectedRoom) return;
+    this.scheduleLoading = true;
+    this.scheduleRequest = this.api.getBookings(this.selectedRoom.id, this.date).subscribe({
+      next: bookings => {
+        this.bookings = bookings;
+        this.scheduleLoading = false;
+      },
+      error: error => {
+        this.scheduleError = apiErrorMessage(error);
+        this.scheduleLoading = false;
+      }
+    });
+  }
 })
 export class AppComponent implements OnInit {
   private readonly api = inject(MeetingApiService);
@@ -15,6 +42,11 @@ export class AppComponent implements OnInit {
   selectedRoom: Room | null = null;
   roomsLoading = true;
   roomsError = '';
+  date = officeNow().slice(0, 10);
+  bookings: Booking[] = [];
+  scheduleLoading = false;
+  scheduleError = '';
+  private scheduleRequest?: Subscription;
 
   ngOnInit(): void {
     this.loadRooms();
@@ -38,5 +70,30 @@ export class AppComponent implements OnInit {
 
   selectRoom(room: Room | null): void {
     this.selectedRoom = room;
+    this.loadSchedule();
+  }
+  selectDate(value: string): void {
+    if (!value) return;
+    this.date = value;
+    this.loadSchedule();
+  }
+
+  loadSchedule(): void {
+    this.scheduleRequest?.unsubscribe();
+    this.bookings = [];
+    this.scheduleError = '';
+    this.scheduleLoading = false;
+    if (!this.selectedRoom) return;
+    this.scheduleLoading = true;
+    this.scheduleRequest = this.api.getBookings(this.selectedRoom.id, this.date).subscribe({
+      next: bookings => {
+        this.bookings = bookings;
+        this.scheduleLoading = false;
+      },
+      error: error => {
+        this.scheduleError = apiErrorMessage(error);
+        this.scheduleLoading = false;
+      }
+    });
   }
 }

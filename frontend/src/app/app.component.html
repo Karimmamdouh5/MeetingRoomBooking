@@ -14,4 +14,24 @@
       <app-room-list [rooms]="rooms" [selectedId]="selectedRoom?.id ?? null" (roomSelected)="selectRoom($event)" />
     }
   </section>
+  @if (selectedRoom; as room) {
+    <section class="workspace" aria-labelledby="schedule-heading">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 id="schedule-heading">{{ room.name }} · Schedule</h2>
+            <p class="muted">{{ room.capacity }} seats · Floor {{ room.floor }}</p>
+          </div>
+          <div class="date-field">
+            <label for="schedule-date">Date</label>
+            <input id="schedule-date" type="date" [value]="date" required (change)="selectDate($any($event.target).value)" />
+          </div>
+        </div>
+        <app-schedule [bookings]="bookings" [loading]="scheduleLoading" [error]="scheduleError" />
+        @if (scheduleError) {
+          <button type="button" class="secondary" (click)="loadSchedule()">Retry schedule</button>
+        }
+      </div>
+    </section>
+  }
 </main>

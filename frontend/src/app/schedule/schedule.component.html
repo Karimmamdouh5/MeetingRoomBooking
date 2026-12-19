@@ -1,0 +1,25 @@
+@if (loading) {
+  <p class="state" role="status">Loading schedule…</p>
+} @else if (error) {
+  <p class="error" role="alert">{{ error }}</p>
+} @else if (bookings.length === 0) {
+  <div class="empty-schedule">
+    <span aria-hidden="true" class="empty-icon">✓</span>
+    <strong>No bookings for this day</strong>
+    <p class="muted">The room is free during working hours.</p>
+  </div>
+} @else {
+  <div class="booking-list">
+    @for (booking of bookings; track booking.id) {
+      <article class="booking-row">
+        <div class="booking-time">
+          <strong>{{ booking.startTime.slice(11,16) }} – {{ booking.endTime.slice(11,16) }}</strong>
+        </div>
+        <div class="booking-info">
+          <strong>{{ booking.title }}</strong>
+          <span class="muted">{{ booking.bookedBy }}</span>
+        </div>
+      </article>
+    }
+  </div>
+}
