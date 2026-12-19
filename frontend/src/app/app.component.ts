@@ -3,18 +3,24 @@ import { Booking, Room } from './core/models';
 import { MeetingApiService, apiErrorMessage } from './core/meeting-api.service';
 import { Subscription } from 'rxjs';
 import { officeNow } from './core/office-time';
+import { BookingFormComponent } from './booking-form/booking-form.component';
 import { ScheduleComponent } from './schedule/schedule.component';
 import { RoomListComponent } from './rooms/room-list.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RoomListComponent, ScheduleComponent],
+  imports: [RoomListComponent, ScheduleComponent, BookingFormComponent],
   templateUrl: './app.component.html'
   selectDate(value: string): void {
     if (!value) return;
     this.date = value;
     this.loadSchedule();
+  }
+
+  onBookingCreated(booking: Booking): void {
+    if (booking.roomId === this.selectedRoom?.id && booking.startTime.slice(0, 10) === this.date)
+      this.loadSchedule();
   }
 
   loadSchedule(): void {
@@ -76,6 +82,11 @@ export class AppComponent implements OnInit {
     if (!value) return;
     this.date = value;
     this.loadSchedule();
+  }
+
+  onBookingCreated(booking: Booking): void {
+    if (booking.roomId === this.selectedRoom?.id && booking.startTime.slice(0, 10) === this.date)
+      this.loadSchedule();
   }
 
   loadSchedule(): void {

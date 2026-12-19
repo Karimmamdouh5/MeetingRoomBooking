@@ -32,6 +32,9 @@
           <button type="button" class="secondary" (click)="loadSchedule()">Retry schedule</button>
         }
       </div>
+      <aside class="panel form-panel">
+        <app-booking-form [room]="room" [date]="date" (bookingCreated)="onBookingCreated($event)" />
+      </aside>
     </section>
   }
 </main>
