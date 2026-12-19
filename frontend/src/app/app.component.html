@@ -27,7 +27,11 @@
             <input id="schedule-date" type="date" [value]="date" required (change)="selectDate($any($event.target).value)" />
           </div>
         </div>
-        <app-schedule [bookings]="bookings" [loading]="scheduleLoading" [error]="scheduleError" />
+        @if (cancellationError) {
+          <p class="error" role="alert">{{ cancellationError }}</p>
+        }
+        <app-schedule [bookings]="bookings" [loading]="scheduleLoading" [error]="scheduleError"
+                      [cancellingId]="cancellingId" (bookingCancelled)="cancelBooking($event)" />
         @if (scheduleError) {
           <button type="button" class="secondary" (click)="loadSchedule()">Retry schedule</button>
         }

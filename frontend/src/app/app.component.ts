@@ -14,6 +14,7 @@ import { RoomListComponent } from './rooms/room-list.component';
   templateUrl: './app.component.html'
   selectDate(value: string): void {
     if (!value) return;
+    this.cancellationError = '';
     this.date = value;
     this.loadSchedule();
   }
@@ -21,6 +22,23 @@ import { RoomListComponent } from './rooms/room-list.component';
   onBookingCreated(booking: Booking): void {
     if (booking.roomId === this.selectedRoom?.id && booking.startTime.slice(0, 10) === this.date)
       this.loadSchedule();
+  }
+
+  cancelBooking(booking: Booking): void {
+    if (this.cancellingId !== null || !window.confirm('Cancel "' + booking.title + '"?')) return;
+    this.cancellationError = '';
+    this.cancellingId = booking.id;
+    this.api.cancelBooking(booking.id).subscribe({
+      next: () => {
+        this.cancellingId = null;
+        if (booking.roomId === this.selectedRoom?.id && booking.startTime.slice(0, 10) === this.date)
+          this.loadSchedule();
+      },
+      error: error => {
+        this.cancellingId = null;
+        this.cancellationError = apiErrorMessage(error);
+      }
+    });
   }
 
   loadSchedule(): void {
@@ -52,6 +70,8 @@ export class AppComponent implements OnInit {
   bookings: Booking[] = [];
   scheduleLoading = false;
   scheduleError = '';
+  cancellationError = '';
+  cancellingId: number | null = null;
   private scheduleRequest?: Subscription;
 
   ngOnInit(): void {
@@ -75,11 +95,13 @@ export class AppComponent implements OnInit {
   }
 
   selectRoom(room: Room | null): void {
+    this.cancellationError = '';
     this.selectedRoom = room;
     this.loadSchedule();
   }
   selectDate(value: string): void {
     if (!value) return;
+    this.cancellationError = '';
     this.date = value;
     this.loadSchedule();
   }
@@ -87,6 +109,23 @@ export class AppComponent implements OnInit {
   onBookingCreated(booking: Booking): void {
     if (booking.roomId === this.selectedRoom?.id && booking.startTime.slice(0, 10) === this.date)
       this.loadSchedule();
+  }
+
+  cancelBooking(booking: Booking): void {
+    if (this.cancellingId !== null || !window.confirm('Cancel "' + booking.title + '"?')) return;
+    this.cancellationError = '';
+    this.cancellingId = booking.id;
+    this.api.cancelBooking(booking.id).subscribe({
+      next: () => {
+        this.cancellingId = null;
+        if (booking.roomId === this.selectedRoom?.id && booking.startTime.slice(0, 10) === this.date)
+          this.loadSchedule();
+      },
+      error: error => {
+        this.cancellingId = null;
+        this.cancellationError = apiErrorMessage(error);
+      }
+    });
   }
 
   loadSchedule(): void {

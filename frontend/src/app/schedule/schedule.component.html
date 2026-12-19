@@ -19,6 +19,11 @@
           <strong>{{ booking.title }}</strong>
           <span class="muted">{{ booking.bookedBy }}</span>
         </div>
+        <button type="button" class="danger" [disabled]="cancellingId !== null"
+                (click)="bookingCancelled.emit(booking)"
+                [attr.aria-label]="'Cancel ' + booking.title">
+          {{ cancellingId === booking.id ? 'Cancelling…' : 'Cancel' }}
+        </button>
       </article>
     }
   </div>
