@@ -1,5 +1,10 @@
+using MeetingRoomBooking.Api.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -13,6 +18,11 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+// A self-contained assessment database; use EF migrations for future schema changes.
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.EnsureCreatedAsync();
+}
 app.UseExceptionHandler();
 app.UseSwagger();
 app.UseSwaggerUI();
