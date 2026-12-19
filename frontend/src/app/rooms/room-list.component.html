@@ -1,0 +1,13 @@
+<div class="room-grid">
+  @for (room of rooms; track room.id) {
+    <button type="button" class="room-card" [class.selected]="room.id === selectedId"
+            [attr.aria-pressed]="room.id === selectedId"
+            (click)="roomSelected.emit(room)">
+      <span class="room-icon" aria-hidden="true">▣</span>
+      <strong>{{ room.name }}</strong>
+      <span class="room-meta">{{ room.capacity }} seats · Floor {{ room.floor }}</span>
+    </button>
+  } @empty {
+    <p class="muted">No meeting rooms are available.</p>
+  }
+</div>

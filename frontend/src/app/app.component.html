@@ -1,0 +1,17 @@
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">▣</span> Meeting rooms</div>
+  <span class="timezone">Cairo office · 08:00–20:00</span>
+</header>
+<main class="page">
+  <section aria-labelledby="rooms-heading">
+    <h1 id="rooms-heading">Book a meeting room</h1>
+    <p class="muted">Select a room to see its daily schedule and reserve a time.</p>
+    @if (roomsLoading) {
+      <p role="status" class="state">Loading meeting rooms…</p>
+    } @else if (roomsError) {
+      <div class="error" role="alert">{{ roomsError }} <button type="button" class="secondary" (click)="loadRooms()">Retry</button></div>
+    } @else {
+      <app-room-list [rooms]="rooms" [selectedId]="selectedRoom?.id ?? null" (roomSelected)="selectRoom($event)" />
+    }
+  </section>
+</main>
