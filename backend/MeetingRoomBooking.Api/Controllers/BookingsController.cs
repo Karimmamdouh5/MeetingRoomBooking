@@ -15,4 +15,10 @@ public sealed class BookingsController(IBookingService bookings) : ControllerBas
         return CreatedAtAction(nameof(RoomsController.GetBookings), "Rooms",
             new { id = booking.RoomId, date = booking.StartTime.ToString("yyyy-MM-dd") }, booking);
     }
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Cancel(int id, CancellationToken ct)
+    {
+        await bookings.CancelAsync(id, ct);
+        return NoContent();
+    }
 }

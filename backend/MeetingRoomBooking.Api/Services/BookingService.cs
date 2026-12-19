@@ -64,4 +64,10 @@ public sealed class BookingService(AppDbContext db, TimeProvider clock, TimeZone
             throw new ApiException(503, "The booking database is busy. Please try again shortly.");
         }
     }
+    public async Task CancelAsync(int id, CancellationToken ct)
+    {
+        var deleted = await db.Bookings.Where(b => b.Id == id).ExecuteDeleteAsync(ct);
+        if (deleted == 0)
+            throw new ApiException(404, "The booking was not found.");
+    }
 }
