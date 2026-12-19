@@ -52,8 +52,12 @@ export class AppComponent implements OnInit {
     this.selectedRoom = room;
     this.loadSchedule();
   }
-  selectDate(value: string): void {
-    if (!value) return;
+  selectDate(input: HTMLInputElement): void {
+    const value = input.value;
+    if (!value) {
+      input.value = this.date;
+      return;
+    }
     this.cancellationError = '';
     this.date = value;
     this.loadSchedule();

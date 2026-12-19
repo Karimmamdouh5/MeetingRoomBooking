@@ -24,7 +24,7 @@
           </div>
           <div class="date-field">
             <label for="schedule-date">Date</label>
-            <input id="schedule-date" type="date" [value]="date" required (change)="selectDate($any($event.target).value)" />
+            <input id="schedule-date" type="date" [value]="date" required (change)="selectDate($any($event.target))" />
           </div>
         </div>
         @if (cancellationError) {
@@ -32,9 +32,11 @@
         }
         <app-schedule [bookings]="bookings" [loading]="scheduleLoading" [error]="scheduleError"
                       [cancellingId]="cancellingId" (bookingCancelled)="cancelBooking($event)" />
-        @if (scheduleError) {
-          <button type="button" class="secondary" (click)="loadSchedule()">Retry schedule</button>
-        }
+        <div class="schedule-actions">
+          <button type="button" class="secondary" [disabled]="scheduleLoading" (click)="loadSchedule()">
+            {{ scheduleError ? 'Retry schedule' : 'Refresh schedule' }}
+          </button>
+        </div>
       </div>
       <aside class="panel form-panel">
         <app-booking-form [room]="room" [date]="date" (bookingCreated)="onBookingCreated($event)" />

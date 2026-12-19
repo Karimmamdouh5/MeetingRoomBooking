@@ -14,3 +14,4 @@ label{font-weight:600;font-size:.85rem;color:#40555b}input{background:#fff;borde
 @media(max-width:560px){.panel{padding:17px}.booking-row{align-items:start;flex-wrap:wrap}}
 .workspace{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.form-panel>p{margin:.5rem 0 1rem}.booking-fields{border:0;margin:0;padding:0;display:grid;gap:15px;min-width:0}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.time-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}.form-note{margin:0;font-size:.8rem}.field-error{color:#a22531;font-size:.78rem}.book-button{width:100%;padding:12px}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}}
+.schedule-actions{margin-top:14px;display:flex;justify-content:flex-end}
