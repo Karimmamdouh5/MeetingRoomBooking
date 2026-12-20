@@ -27,7 +27,6 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
-// A self-contained assessment database; use EF migrations for future schema changes.
 await using (var scope = app.Services.CreateAsyncScope())
 {
     await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.EnsureCreatedAsync();

@@ -29,8 +29,6 @@ public static class BookingRules
             throw new ApiException(400, "A booking cannot be longer than four hours.");
     }
 
-    // Half-open intervals [start, end): adjacent bookings do not overlap.
-    // Reuse this predicate in the EF query and unit tests to avoid divergent logic.
     public static Expression<Func<Booking, bool>> Overlaps(int roomId, DateTime start, DateTime end) =>
         booking => booking.RoomId == roomId &&
             booking.StartTime < end && start < booking.EndTime;

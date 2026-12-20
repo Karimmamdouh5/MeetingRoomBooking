@@ -24,9 +24,6 @@ public sealed class BookingService(AppDbContext db, TimeProvider clock, TimeZone
 
         try
         {
-            // Microsoft.Data.Sqlite starts a non-deferred Serializable transaction.
-            // The write lock spans both the overlap check and insert, preventing two
-            // simultaneous requests from independently claiming the same slot.
             await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
 
             if (!await db.Rooms.AnyAsync(r => r.Id == request.RoomId, ct))
@@ -36,7 +33,6 @@ public sealed class BookingService(AppDbContext db, TimeProvider clock, TimeZone
                 request.RoomId, request.StartTime, request.EndTime), ct))
                 throw new ApiException(409, "This time slot overlaps an existing booking in the selected room.");
 
-            // Revalidate the start time in case the request waited for a database lock.
             BookingRules.Validate(request.StartTime, request.EndTime,
                 TimeZoneInfo.ConvertTime(clock.GetUtcNow(), officeTimeZone).DateTime);
 

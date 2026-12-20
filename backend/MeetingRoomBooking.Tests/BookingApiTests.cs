@@ -31,7 +31,6 @@ public sealed class BookingApiTests
         Assert.Equal(HttpStatusCode.NotFound,
             (await client.GetAsync("/api/rooms/999/bookings?date=" + Day)).StatusCode);
 
-        // Deliberately create later booking before earlier to verify schedule order.
         var later = await Post(client, 1, "12:00", "13:00");
         Assert.Equal(HttpStatusCode.Created, later.StatusCode);
         var first = await Post(client, 1, "10:00", "12:00");

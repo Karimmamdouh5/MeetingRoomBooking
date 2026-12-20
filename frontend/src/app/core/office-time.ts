@@ -1,4 +1,3 @@
-// This app uses Cairo office wall-clock times (without a UTC offset) for bookings.
 export const officeTimeZone = 'Africa/Cairo';
 
 export function officeNow(): string {
